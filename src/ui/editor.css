@@ -150,9 +150,13 @@ label.mx-button:has(input:focus-visible) { outline: 2px solid var(--mx-accent); 
 .mx-app-page .mx-editor-column { position: sticky; top: 0; border-right: 1px solid var(--mx-line); }
 .mx-editor-preview { padding: 32px clamp(20px, 4vw, 56px); background: var(--mx-bg-sunken); }
 
-.mx-header { display: flex; align-items: center; gap: 14px; padding: 12px 12px 12px 18px; border-bottom: 1px solid var(--mx-line); }
+/* The header is the one row with no slack on a 360px phone: the wordmark, the title and the
+   "go to Movix" link are all nowrap, and wider system fonts (DejaVu on Linux, for one) need a few
+   more pixels than Segoe UI does. Wrapping is the last resort, and the title ellipses rather than
+   pushing the link off the screen. */
+.mx-header { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; row-gap: 8px; padding: 12px 12px 12px 18px; border-bottom: 1px solid var(--mx-line); }
 .mx-header-title { display: grid; flex: 1; min-width: 0; padding-left: 14px; border-left: 1px solid var(--mx-line); }
-.mx-header-title h1 { font-size: 15px; font-weight: 650; }
+.mx-header-title h1 { overflow: hidden; font-size: 15px; font-weight: 650; text-overflow: ellipsis; white-space: nowrap; }
 .mx-site { display: flex; align-items: center; gap: 6px; overflow: hidden; color: var(--mx-ink-3); font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
 .mx-site-dot { flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--mx-ink-3); }
 .mx-site-on .mx-site-dot { background: var(--mx-ok); }
