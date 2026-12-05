@@ -31,6 +31,7 @@ const fakeDomains = hostnames(directory.fake_domains ?? [], 'domain').sort();
 
 const root = process.cwd();
 await writeFile(resolve(root, 'src/shared/domains.json'), `${JSON.stringify({ source: DIRECTORY_URL, primary, domains }, null, 2)}\n`);
-await mkdir(resolve(root, 'tests/fixtures'), { recursive: true });
-await writeFile(resolve(root, 'tests/fixtures/fake-domains.json'), `${JSON.stringify(fakeDomains, null, 2)}\n`);
+await mkdir(resolve(root, 'src/shared'), { recursive: true });
+// Shipped, not just test data: the build turns this list into the blocking ruleset.
+await writeFile(resolve(root, 'src/shared/fake-domains.json'), `${JSON.stringify(fakeDomains, null, 2)}\n`);
 console.log(`Synced ${domains.length} supported domains (primary: ${primary}) and ${fakeDomains.length} known fakes.`);

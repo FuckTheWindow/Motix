@@ -2,7 +2,7 @@
 
 *[English version](README.md)*
 
-Motix est une extension pour Chrome et Firefox qui change l'apparence des sites [Movix](https://github.com/movixstream/MovixOpenSource) : choisissez l'un des seize thèmes ou créez le vôtre, et tout le site suit. Elle ne modifie que l'apparence. Elle ne touche ni à la lecture, ni aux comptes, ni aux requêtes réseau, et tout reste sur votre appareil.
+Motix est une extension pour Chrome et Firefox qui change l'apparence des sites [Movix](https://github.com/movixstream/MovixOpenSource) : choisissez l'un des seize thèmes ou créez le vôtre, et tout le site suit. Elle ne modifie que l'apparence. Elle ne touche ni à la lecture, ni aux comptes, ni aux requêtes du site, et tout reste sur votre appareil — le seul trafic qu'elle arrête est celui vers les adresses imitées que Movix signale déjà.
 
 ## Ce qu'elle fait
 
@@ -37,10 +37,12 @@ Ouvrez un site Movix et cliquez sur l'icône Motix dans la barre d'outils. La fe
 
 Motix ne s'exécute que sur les domaines listés dans [`src/shared/domains.json`](src/shared/domains.json), fichier généré depuis l'annuaire officiel de Movix : <https://movix.online/address.json>. Les sous-domaines de ces racines sont inclus ; les imitations comme `fake-movix.example` ne le sont pas. Une tâche planifiée ouvre une pull request quand l'annuaire change, et le nouveau domaine arrive chez les utilisateurs avec la version suivante.
 
+Pour les domaines listés dans `fake_domains` du même annuaire, la règle s'inverse : Motix bloque toutes les requêtes vers ces imposteurs, ouverture comprise, pour qu'une adresse mal tapée ou usurpée n'atteigne jamais le mauvais serveur.
+
 ## Vie privée et sécurité
 
 - Les thèmes et réglages sont enregistrés dans le stockage local de l'extension. Rien n'est envoyé, et aucune donnée de navigation ou de compte n'est collectée.
-- Les permissions se limitent à `storage`, `activeTab` et aux domaines Movix ci-dessus. Il n'y a pas de script d'arrière-plan.
+- Les permissions se limitent à `storage`, `activeTab`, aux domaines Movix ci-dessus et à `declarativeNetRequest` — utilisé uniquement par les règles fixes qui bloquent les adresses imitées. Il n'y a pas de script d'arrière-plan.
 - Les fichiers de thème importés sont limités à 128 Ko et validés par un schéma strict.
 - Le CSS personnalisé est limité à 16 Ko, ne peut pas charger de ressource distante (`url()`, `@import`), ne peut pas cibler `html`, `body` ni `:root`, et reste confiné à la page thémée. Il n'est jamais exécuté comme du JavaScript.
 

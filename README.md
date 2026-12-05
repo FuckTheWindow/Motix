@@ -2,7 +2,7 @@
 
 *[Version française](README.fr.md)*
 
-Motix is a browser extension for Chrome and Firefox that restyles [Movix](https://github.com/movixstream/MovixOpenSource) websites: pick one of sixteen themes or build your own, and the whole site follows. It only changes how the site looks. It never touches playback, accounts or network requests, and everything stays on your device.
+Motix is a browser extension for Chrome and Firefox that restyles [Movix](https://github.com/movixstream/MovixOpenSource) websites: pick one of sixteen themes or build your own, and the whole site follows. It only changes how the site looks. It never touches playback, accounts or the site's own requests, and everything stays on your device — the only traffic it stops is towards the lookalike addresses Movix already warns about.
 
 ## What it does
 
@@ -37,10 +37,12 @@ Open a Movix site and click the Motix toolbar icon. The popup lets you switch Mo
 
 Motix runs only on the domains listed in [`src/shared/domains.json`](src/shared/domains.json), which is generated from Movix's official directory at <https://movix.online/address.json>. Subdomains of those roots are included; lookalikes such as `fake-movix.example` are not. A scheduled job opens a pull request when the directory changes, and the new domain reaches users with the next release.
 
+On the same directory's `fake_domains` list the rule is inverted: Motix blocks every request to those impostors, opening one included, so a mistyped or spoofed address never reaches the wrong server.
+
 ## Privacy and security
 
 - Themes and settings are stored in the browser's local extension storage. Nothing is sent anywhere, and no browsing or account data is collected.
-- Permissions are limited to `storage`, `activeTab` and the Movix domains above. There is no background script.
+- Permissions are limited to `storage`, `activeTab`, the Movix domains above, and `declarativeNetRequest` — used only by the fixed rules that block the lookalike domains. There is no background script.
 - Imported theme files are limited to 128 KB and checked against a strict schema.
 - Custom CSS is limited to 16 KB, may not load remote resources (`url()`, `@import`), may not target `html`, `body` or `:root`, and is scoped to the themed page. It is never evaluated as JavaScript.
 
