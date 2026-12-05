@@ -1,3 +1,5 @@
+import { expect, test } from './fixtures';
+
 test('the editor fits a narrow phone screen and honours reduced motion', async ({ openExtensionPage }) => {
   const editor = await openExtensionPage('themes.html');
   await editor.setViewportSize({ width: 360, height: 740 });
