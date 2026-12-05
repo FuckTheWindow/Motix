@@ -1,7 +1,10 @@
 {
   "source": "https://movix.online/address.json",
-  "primary": "movix.dog",
+  "primary": "movix.paris",
   "domains": [
+    "movix.paris",
+    "movix.tokyo",
+    "movix.miami",
     "movix.dog",
     "movix.luxe",
     "movix.college",
