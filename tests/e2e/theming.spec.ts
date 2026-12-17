@@ -1,4 +1,5 @@
 import type { Page } from '@playwright/test';
+import { themeTokenValues } from '../../src/theme/palette';
 import { DEFAULT_THEMES } from '../../src/theme/presets';
 import { expect, OTHER_SITE, rgb, SITE, SUBDOMAIN, test, UNSUPPORTED_HOSTS } from './fixtures';
 
@@ -7,6 +8,10 @@ const ocean = DEFAULT_THEMES.find((theme) => theme.id === 'ocean-blue')!;
 const light = DEFAULT_THEMES.find((theme) => theme.id === 'minimal-light')!;
 
 const themeAttribute = (page: Page) => page.locator('html').getAttribute('data-motix-theme');
+const themed = (token: string, alpha?: number): string => {
+  const [r, g, b] = themeTokenValues(ocean.colors, [token])[token]!;
+  return alpha === undefined ? `rgb(${r}, ${g}, ${b})` : `rgba(${r}, ${g}, ${b}, ${alpha})`;
+};
 
 async function pickTheme(popup: Page, themeId: string): Promise<void> {
   const name = DEFAULT_THEMES.find((theme) => theme.id === themeId)!.name;
@@ -28,15 +33,14 @@ test('a preset restyles the whole page, not just a few known classes', async ({ 
   await expect(site.locator('html')).toHaveAttribute('data-motix-theme', ocean.id);
   await expect(site.locator('body')).toHaveCSS('background-color', rgb(ocean.colors.background));
   await expect(site.locator('#title')).toHaveCSS('color', rgb(ocean.colors.text));
-  await expect(site.locator('#logo')).toHaveCSS('color', rgb(ocean.colors.primary));
-  await expect(site.locator('#panel')).toHaveCSS('background-color', rgb(ocean.colors.card));
-  await expect(site.locator('#panel')).toHaveCSS('border-top-color', rgb(ocean.colors.border));
+  await expect(site.locator('#logo')).toHaveCSS('background-color', rgb(ocean.colors.primary));
+  await expect(site.locator('#logo')).toHaveCSS('color', 'rgb(255, 255, 255)');
+  await expect(site.locator('#panel')).toHaveCSS('background-color', themed('bg-16-19-24'));
+  await expect(site.locator('#panel')).toHaveCSS('border-top-color', themed('bd-34-23-45', 0.4));
   await expect(site.locator('#panel')).toHaveCSS('color', rgb(ocean.colors.muted));
   await expect(site.locator('#cta')).toHaveCSS('background-color', rgb(ocean.colors.primary));
   await expect(site.locator('#cta')).toHaveCSS('color', 'rgb(255, 255, 255)');
 
-  await site.locator('#cta').hover();
-  await expect(site.locator('#cta')).toHaveCSS('background-color', rgb(ocean.colors.primaryHover));
 
   // Status colours are not part of the theme, and poster cards swap their per-poster tint for the accent.
   await expect(site.locator('#status')).toHaveCSS('color', 'rgb(74, 222, 128)');

@@ -27,7 +27,7 @@ const ARTWORK_SCOPE = `:is(:has(> img.absolute), .carousel-card, ${SPOTLIGHT}, $
 // Solid buttons and badges in a fixed, non-brand colour (blue trailer, green download): their white text must stay white.
 const COLORED_FILLS = `:is(${['blue', 'sky', 'cyan', 'teal', 'emerald', 'green', 'lime', 'indigo', 'violet', 'purple', 'fuchsia', 'pink', 'rose', 'orange', 'amber', 'yellow']
   .flatMap((hue) => [500, 600, 700, 800].flatMap((shade) => [`.bg-${hue}-${shade}`, `.from-${hue}-${shade}`])).join(', ')})`;
-const BRAND_BUTTONS = ':is(.bg-red-500, .bg-red-600, .bg-red-700, .hover\\:bg-red-500:hover, .hover\\:bg-red-600:hover, .hover\\:bg-red-700:hover)';
+const BRAND_BUTTONS = ':is(.bg-red-500, .bg-red-600, .bg-red-700, .hover\\:bg-red-500:hover, .hover\\:bg-red-600:hover, .hover\\:bg-red-700:hover, .bg-\\[\\#dc2626\\])';
 // Movix's corners are designed around this radius; the slider scales them relative to it.
 const BASE_RADIUS_PX = 12;
 const MAX_RADIUS_PX = 32;
