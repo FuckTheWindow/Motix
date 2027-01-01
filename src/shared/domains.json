@@ -1,13 +1,13 @@
 {
   "source": "https://movix.online/address.json",
-  "primary": "movix.ninja",
+  "primary": "movix.taxi",
   "domains": [
+    "movix.taxi",
     "movix.ninja",
     "movix.tokyo",
     "movix.miami",
     "movix.dog",
     "movix.luxe",
-    "movix.college",
     "movix.men",
     "movix.fun",
     "movix.show",
